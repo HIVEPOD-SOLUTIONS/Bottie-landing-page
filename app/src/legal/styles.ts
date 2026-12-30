@@ -1,0 +1,6 @@
+export const callout = 'my-6 rounded-[20px] bg-sun p-5 text-ink sm:p-6'
+export const note = 'my-6 rounded-[20px] bg-tint p-5 text-ink sm:p-6'
+export const cardGrid = 'my-6 grid gap-3 sm:grid-cols-2'
+export const cardList = 'legal-cards my-6 grid gap-3 sm:grid-cols-2'
+export const card = 'flex flex-col gap-1.5 rounded-[20px] bg-mist p-5 text-[15px] leading-relaxed'
+export const cardLabel = 'text-[14px] text-mute'

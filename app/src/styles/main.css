@@ -1,0 +1,182 @@
+/*
+ * Layer order matters: later layers win.
+ * `legacy` holds the original hand-written CSS (dApp + legal pages), so its
+ * global element rules can never override Tailwind utilities.
+ */
+@layer theme, legacy, base, components, utilities;
+
+@import '@fontsource-variable/geist';
+@import '@fontsource-variable/dm-sans';
+@import '@fontsource/space-mono/400.css';
+@import '@fontsource/space-mono/700.css';
+@import 'tailwindcss/theme.css' layer(theme);
+@import '../App.css' layer(legacy);
+@import '../landing-redesign.css' layer(legacy);
+@import '../components/NotificationCenter.css' layer(legacy);
+@import '../components/IPPortfolio.css' layer(legacy);
+@import '../index.css' layer(legacy);
+@import 'tailwindcss/utilities.css' layer(utilities) source(none);
+
+/* The landing and legal pages are written in Tailwind. */
+@source '../landing';
+@source '../legal';
+
+@theme {
+  --font-geist: 'Geist Variable', ui-sans-serif, system-ui, sans-serif;
+  --color-ink: #0a0b24;
+  --color-mute: #565973;
+  --color-line: #e1e3f0;
+  --color-mist: #f6f7fc;
+  --color-tint: #e6e8ff;
+  --color-cobalt: #0b0be0;
+  --color-cobalt-deep: #0000a8;
+  --color-sun: #ffcc00;
+  /* The mobile app's own design system (Bluvfi-app/src/constants/theme.ts), used inside the phones. */
+  --font-dm: 'DM Sans Variable', ui-sans-serif, system-ui, sans-serif;
+  --font-space: 'Space Mono', ui-monospace, monospace;
+  --color-app-0: #0f100d;
+  --color-app-1: #1b1c19;
+  --color-app-2: #252620;
+  --color-app-3: #2e2f2a;
+  --color-app-line: rgb(242 240 232 / 0.1);
+  --color-app-text: #f2f0e8;
+  --color-app-soft: #a7a79a;
+  --color-app-faint: #85857b;
+  --color-app-blue: #0a0ae8;
+  --color-app-bright: #7b8bff;
+  --color-app-sage: #8fae82;
+  --color-app-amber: #e8a838;
+  --color-app-red: #e05252;
+  --shadow-card: 0 1px 2px rgb(10 11 36 / 0.05), 0 12px 32px -12px rgb(10 11 60 / 0.16);
+  --shadow-float: 0 30px 70px -24px rgb(5 5 100 / 0.45);
+  --animate-marquee: marquee 40s linear infinite;
+
+  --animate-marquee-y: marquee-y 38s linear infinite;
+
+  @keyframes marquee-y {
+    to {
+      transform: translateY(-50%);
+    }
+  }
+  @keyframes marquee {
+    to {
+      transform: translateX(-50%);
+    }
+  }
+}
+
+/* Reset scoped to the landing page; Tailwind's global preflight would alter the legacy pages. */
+@layer base {
+  html:has(.bluvfi-landing) {
+    font-size: 16px;
+    color-scheme: light;
+    scroll-padding-top: 88px;
+  }
+  body:has(.bluvfi-landing) {
+    background: #fff;
+  }
+  .bluvfi-landing,
+  .bluvfi-landing *,
+  .bluvfi-landing *::before,
+  .bluvfi-landing *::after {
+    border: 0 solid var(--color-line);
+  }
+  .bluvfi-landing :is(h1, h2, h3, h4, p, a, summary) {
+    margin: 0;
+    background: none;
+    color: inherit;
+    font-size: inherit;
+    font-weight: inherit;
+    line-height: inherit;
+    letter-spacing: inherit;
+    -webkit-text-fill-color: currentColor;
+  }
+  .bluvfi-landing :is(ul, ol) {
+    list-style: none;
+  }
+  .bluvfi-landing :is(img, svg, canvas, iframe) {
+    display: block;
+    max-width: 100%;
+  }
+  .bluvfi-landing button {
+    display: block;
+    padding: 0;
+    border-radius: 0;
+    background: none;
+    color: inherit;
+    font: inherit;
+    text-align: inherit;
+    white-space: normal;
+    overflow: visible;
+    transition: none;
+  }
+  .bluvfi-landing button::before {
+    content: none;
+  }
+  .bluvfi-landing summary::before {
+    content: none;
+  }
+  .bluvfi-landing :focus-visible {
+    outline: 2px solid var(--color-cobalt);
+    outline-offset: 3px;
+  }
+  .bluvfi-landing ::selection {
+    background: var(--color-sun);
+    color: var(--color-ink);
+  }
+}
+
+/* Long-form text inside the legal pages. */
+@layer components {
+  .legal-prose h3 {
+    @apply mb-2 mt-9 text-[19px] font-medium leading-snug tracking-[-0.02em] text-ink;
+  }
+  .legal-prose p {
+    @apply mb-4 text-[17px] leading-[1.7] text-ink/80;
+  }
+  .legal-prose [class*='bg-'] p {
+    @apply mb-0 text-ink;
+  }
+  .legal-prose ul:not(.legal-cards),
+  .legal-prose ol {
+    @apply mb-5 space-y-2.5;
+  }
+  .legal-prose li {
+    @apply relative pl-7 text-[17px] leading-[1.6] text-ink/80;
+  }
+  .legal-prose li::before {
+    @apply absolute left-0 top-[0.55em] size-2.5 -skew-y-12 bg-cobalt;
+    content: '';
+  }
+  .legal-prose .legal-cards li {
+    @apply rounded-[20px] bg-mist p-5 text-[15px];
+  }
+  .legal-prose .legal-cards li::before {
+    content: none;
+  }
+  .legal-prose .legal-cards strong {
+    @apply mb-1 block text-[16px];
+  }
+  .legal-prose strong {
+    @apply font-semibold text-ink;
+  }
+  .legal-prose a {
+    @apply font-medium text-cobalt underline decoration-cobalt/30 underline-offset-4 transition-colors hover:decoration-cobalt;
+    overflow-wrap: anywhere;
+  }
+  .legal-prose table {
+    @apply w-full min-w-[560px] border-collapse text-left text-[15px];
+  }
+  .legal-prose :is(th, td) {
+    @apply border-b border-line px-5 py-4 align-top;
+  }
+  .legal-prose th {
+    @apply font-medium text-mute;
+  }
+  .legal-prose td:first-child {
+    @apply font-medium;
+  }
+  .legal-prose tr:last-child td {
+    @apply border-b-0;
+  }
+}
