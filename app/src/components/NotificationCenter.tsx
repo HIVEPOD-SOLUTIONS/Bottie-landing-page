@@ -1,6 +1,5 @@
 import React from 'react';
 import { useNotifications, Notification } from '../contexts/NotificationContext';
-import './NotificationCenter.css';
 
 const NotificationItem: React.FC<{
   notification: Notification;

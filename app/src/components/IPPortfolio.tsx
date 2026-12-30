@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { formatEther } from 'viem';
 import { useNotificationHelpers } from '../contexts/NotificationContext';
-import './IPPortfolio.css';
 
 interface IPAsset {
   owner: string;
