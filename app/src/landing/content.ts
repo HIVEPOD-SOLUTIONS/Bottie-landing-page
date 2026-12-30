@@ -1,5 +1,8 @@
 // All copy and data for the landing page lives here.
 
+/** Logo on the landing and legal pages. Christmas edition; the regular one is /Bluvfiv2.jpg. */
+export const brandLogo = '/bluvfi-xmas.svg'
+
 export const workflowSteps = [
   ['Sign up in one step', 'Use Google, your email or a passkey. Your wallet is made for you, with no seed phrase to write down.'],
   ['Find what you need', 'Gift cards, mobile top-ups and eSIMs live under Bills. Stocks and ETFs live under Invest.'],
@@ -16,22 +19,6 @@ export const features = [
   ['Live crypto prices', 'Every coin on the market in one list. Search by name or ticker, then ask about it.'],
   ['One history', 'What you buy by tap and what you buy by chat end up in the same list.'],
   ['Daily Spark', 'Tap the orb once a day to collect Shar, the reward points in Bluvfi. Keep the streak going to earn more.'],
-]
-
-export const integrations = [
-  ['Bill and asset payments', 'Payment modal', 'Transfers USDC gaslessly from the Privy wallet via arcKit.send().'],
-  ['Chat bill confirm', 'Bill confirmation card', 'Runs the same send path from an inline AI confirmation card.'],
-  ['Chat investment confirm', 'Asset confirmation card', 'Executes purchases from chat and updates the portfolio.'],
-  ['Funding sheet', 'Fund wallet sheet', 'Supports Arc AppKit Send and Bridge tabs for USDC top ups.'],
-  ['Payment request', 'Asks what needs to be paid', 'Bluvfi checks the payment details before money moves.'],
-  ['Payment confirmation', 'Marks the payment as done', 'After you approve, Bluvfi confirms the payment and adds it to your history.'],
-]
-
-export const setupItems = [
-  ['AI', 'Vercel AI SDK v6 with OpenAI GPT 4o mini for chat and OpenAI Whisper for voice transcription.'],
-  ['Wallets and chain', 'Privy embedded EOA wallets, wagmi v2, viem, Arc AppKit — chain-agnostic, works across all supported mainnets.'],
-  ['Data', 'React context plus localStorage for UI state, Neon Postgres and Drizzle ORM for payment history.'],
-  ['Environment', 'Privy, Alchemy, Neon, OpenAI, Circle buyer private key, seller address, and app URL variables.'],
 ]
 
 export type Partner = { name: string; tag: string; logo: string; copy: string; mark?: boolean }
@@ -90,7 +77,7 @@ export const partnerGroups: { title: string; items: StackItem[] }[] = [
     title: 'Real world assets, XRP, and banking',
     items: [
       { name: 'GRAIL by Oro', logo: '/partners/oro.png', copy: 'Gold trading on Solana.' },
-      { name: 'Bluvfi XRPL Service', logo: '/Bluvfiv2.jpg', copy: 'Internal microservice for XRP wallets and swaps.' },
+      { name: 'Bluvfi XRPL Service', logo: brandLogo, copy: 'Internal microservice for XRP wallets and swaps.' },
       { name: 'Ripple Payments ODL', logo: '/partners/ripple.png', copy: 'Cross border payments via RippleNet, in development.' },
     ],
   },
@@ -119,17 +106,11 @@ export const partnerGroups: { title: string; items: StackItem[] }[] = [
   },
 ]
 
-export const securityLayers = [
-  ['Encryption at rest', 'Data Encryption', 'Sensitive account, payment, and activity records are protected with modern encryption practices designed for resilient data storage.'],
-  ['Sensitive channels', 'End to End Encryption', 'Private communications and wallet related flows are designed to reduce exposure while requests move through the Bluvfi experience.'],
-  ['API and webhooks', 'API Security', 'Server endpoints use authorization checks, signed payload patterns, and request validation to reduce tampering risk during transmission.'],
-]
-
-export const securityOperations = [
-  ['Non Custodial Design', 'Bluvfi is designed around embedded wallets and user confirmation, so users keep control of funds where payment execution applies.'],
-  ['Cloud Infrastructure', 'The platform is built for highly available cloud environments with industry standard operational security practices.'],
-  ['Continuous Monitoring', 'Payment, API, and application activity can be monitored for anomalies, abuse patterns, and unexpected settlement behavior.'],
-  ['Access Controls', 'Administrative systems are designed around role based access controls, least privilege permissions, and multi factor authentication.'],
+export const security = [
+  ['You approve every payment', 'The AI cannot spend on its own.'],
+  ['Your keys stay yours', 'Your wallet belongs to you, not to us.'],
+  ['Your data is encrypted', 'Account and payment records are protected.'],
+  ['Every request is checked', 'Our servers verify who is asking first.'],
 ]
 
 export const faqs = [

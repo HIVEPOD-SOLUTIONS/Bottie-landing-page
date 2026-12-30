@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { brandLogo } from '../content'
 import { ease } from '../motion'
 import { useApp } from './context'
 import { askFor, coins, productFor, stocks, usd } from './data'
@@ -16,7 +17,7 @@ export function SignUp() {
   const enter = () => act.go('home')
   return (
     <div className="flex size-full flex-col justify-center px-5">
-      <img data-item src="/app-logos/bluvfi.png" alt="" className="mx-auto size-14 rounded-[14px]" />
+      <img data-item src={brandLogo} alt="" className="mx-auto size-14 rounded-[14px]" />
       <p data-item className="mt-6 text-center text-[24px] font-bold tracking-[-0.03em]">Create your account</p>
       <p data-item className="mt-2 text-center text-[14px] text-app-soft">Your AI finance assistant is one step away.</p>
       <div data-item className="mt-9">

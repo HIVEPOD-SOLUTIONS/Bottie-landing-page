@@ -1,12 +1,12 @@
 import { AnimatePresence, motion, useScroll, useSpring } from 'framer-motion'
 import { useEffect, useState } from 'react'
-import { navLinks, playStore } from '../content'
+import { brandLogo, navLinks, playStore } from '../content'
 import { ButtonLink, ease } from '../components/ui'
 
 export function Brand() {
   return (
     <a href="/" className="flex items-center gap-2.5 text-[19px] font-semibold tracking-[-0.03em]">
-      <img src="/Bluvfiv2.jpg" alt="" className="size-9 rounded-[10px]" />
+      <img src={brandLogo} alt="" className="size-9 rounded-[10px]" />
       Bluvfi
     </a>
   )

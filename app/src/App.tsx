@@ -3263,7 +3263,7 @@ function AppDApp({ thirdwebClient }: AppProps) {
 
         <header className="Bluvfi-nav">
           <div className="Bluvfi-brand">
-            <img src="/Bluvfiv2.jpg" alt="Bluvfi logo" className="Bluvfi-logo" />
+            <img src="/bluvfi-xmas.svg" alt="Bluvfi logo" className="Bluvfi-logo" />
             <span>Bluvfi</span>
           </div>
           <nav className="Bluvfi-links" aria-label="Primary">
@@ -3521,7 +3521,7 @@ function AppDApp({ thirdwebClient }: AppProps) {
           <footer className="Bluvfi-footer">
             <div className="Bluvfi-brand">
               <img
-                src="/Bluvfiv2.jpg"
+                src="/bluvfi-xmas.svg"
                 alt="Bluvfi logo"
                 className="Bluvfi-logo"
               />
@@ -3563,7 +3563,7 @@ function AppDApp({ thirdwebClient }: AppProps) {
       <header className="header">
         <div className="header-container">
           <div className="header-logo">
-            <img src="/Bluvfiv2.jpg" alt="Bluvfi logo" className="logo-image" />
+            <img src="/bluvfi-xmas.svg" alt="Bluvfi logo" className="logo-image" />
             <h1>Bluvfi</h1>
           </div>
           <div className="header-actions">
