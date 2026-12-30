@@ -7,7 +7,6 @@ import { Faq } from './sections/Faq'
 import { Features } from './sections/Features'
 import { Footer } from './sections/Footer'
 import { Hero } from './sections/Hero'
-import { Infrastructure } from './sections/Infrastructure'
 import { Nav } from './sections/Nav'
 import { Partners } from './sections/Partners'
 import { PaymentPath } from './sections/PaymentPath'
@@ -48,7 +47,6 @@ export function LandingPage() {
           <PaymentPath />
           <Features />
           <Catalog />
-          <Infrastructure />
           <Partners />
           <Stack />
           <Security />

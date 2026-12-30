@@ -7,6 +7,7 @@ import { useRef, useState, type ReactNode } from 'react'
 import { AppStill } from '../app/AppPhone'
 import { askFor, productFor, type Product } from '../app/data'
 import type { AppState, Message } from '../app/useAppDemo'
+import { brandLogo } from '../content'
 import { PhoneFrame } from '../components/PhoneFrame'
 import { RevealWords } from '../components/RevealWords'
 import { Monogram, Reveal, wrap } from '../components/ui'
@@ -195,7 +196,7 @@ export function PaymentPath() {
                 <img src="/partners/circle.svg" alt="" />
               </Stop>
               <Stop title="Saved to history" note={recorded ? `${payment.product.title}, ${payment.product.price.toFixed(2)} USDC` : 'Every payment is recorded'} on={recorded} className="lg:top-[480px]">
-                <img src="/Bluvfiv2.jpg" alt="" className="rounded-[8px]" />
+                <img src={brandLogo} alt="" className="rounded-[8px]" />
               </Stop>
             </ol>
           </div>

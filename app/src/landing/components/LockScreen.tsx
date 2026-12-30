@@ -1,5 +1,6 @@
 import { AnimatePresence, motion, useInView, useReducedMotion } from 'framer-motion'
 import { useEffect, useRef, useState } from 'react'
+import { brandLogo } from '../content'
 import { ease } from '../motion'
 import { PhoneFrame } from './PhoneFrame'
 
@@ -47,7 +48,7 @@ export function LockScreen() {
                     transition={{ duration: 0.55, ease }}
                     className="flex items-center gap-3 rounded-[22px] bg-white p-3.5 text-ink shadow-card"
                   >
-                    <img src="/Bluvfiv2.jpg" alt="" className="size-10 rounded-[10px]" />
+                    <img src={brandLogo} alt="" className="size-10 rounded-[10px]" />
                     <span>
                       <span className="block text-[15px] font-medium leading-tight">{title}</span>
                       <span className="mt-0.5 block text-[13px] leading-snug text-mute">{body}</span>

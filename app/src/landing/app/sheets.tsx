@@ -1,5 +1,6 @@
 import { motion } from 'framer-motion'
 import { useEffect, useRef, useState, type ReactNode } from 'react'
+import { brandLogo } from '../content'
 import { ease } from '../motion'
 import { useApp } from './context'
 import { askFor, networks, products, suggestions, usd } from './data'
@@ -47,7 +48,7 @@ export function ChatSheet() {
 
   return (
     <Sheet label="Chat" top="top-[92px]">
-      <img src="/app-logos/bluvfi.png" alt="" className="mx-auto mt-3 size-8 shrink-0 rounded-[8px]" />
+      <img src={brandLogo} alt="" className="mx-auto mt-3 size-8 shrink-0 rounded-[8px]" />
       <div ref={list} role="log" aria-live="polite" className="flex-1 space-y-3 overflow-y-auto px-4 pb-3 pt-4 [scrollbar-width:none]">
         {!messages.length && (
           <div className="py-3">

@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 800" role="img" aria-label="Bluvfi, Christmas edition">
+  <defs>
+    <linearGradient id="bg" x2="0" y2="1"><stop stop-color="#0000ea"/><stop offset=".36" stop-color="#0000bd"/></linearGradient>
+    <linearGradient id="red" x1="0" x2="1"><stop stop-color="#c8102e"/><stop offset=".55" stop-color="#f0263f"/><stop offset="1" stop-color="#c8102e"/></linearGradient>
+    <clipPath id="tile"><rect width="800" height="800" rx="196"/></clipPath>
+  </defs>
+  <g clip-path="url(#tile)">
+    <rect width="800" height="800" fill="url(#bg)"/>
+    <g fill="#fff">
+      <g opacity=".75"><circle cx="128" cy="236" r="13"/><circle cx="462" cy="112" r="11"/><circle cx="158" cy="492" r="10"/><circle cx="668" cy="548" r="13"/><circle cx="252" cy="96" r="9"/><circle cx="716" cy="214" r="9"/></g>
+    </g>
+    <g transform="translate(-58 -42) scale(1.12)">
+      <path fill="#fff" d="M236 182H301V446C301 526 338 577 400 577A103 103 0 1 0 323 405V327A164.500 164.500 0 1 1 400 638C290 638 236 548 236 430Z"/>
+    <path d="M325 187 389 162V235L325 260Z" fill="#fc0"/>
+    <g transform="translate(503 340) rotate(30)">
+      <path d="M-112-10C-104-120-48-212 42-214 128-216 176-150 184-72 150-122 122-128 98-112 110-78 114-44 112-10Z" fill="url(#red)"/>
+      <path d="M98-112C78-132 54-140 26-138" fill="none" stroke="#9c0c24" stroke-width="9" stroke-linecap="round"/>
+      <rect x="-132" y="-34" width="264" height="68" rx="34" fill="#fff" stroke="#0000bd" stroke-width="12" paint-order="stroke"/>
+      <circle cx="186" cy="-52" r="38" fill="#fff"/>
+    </g>
+    </g>
+  </g>
+</svg>
