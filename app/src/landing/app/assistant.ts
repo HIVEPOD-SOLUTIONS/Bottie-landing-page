@@ -17,7 +17,7 @@ const stockNames: Record<string, string> = { apple: 'AAPL', tesla: 'TSLA', googl
 function productIn(text: string): Product | undefined {
   const direct = products.find((product) => has(text, product.brand))
   if (direct) return direct
-  if (/top.?up|airtime|recharge/.test(text)) return { ...productFor('MTN'), brand: 'Mobile top-up', title: 'Mobile top-up' }
+  if (/top.?up|airtime|recharge/.test(text)) return productFor('MTN')
   if (/e.?sim|roaming|travel data/.test(text)) return productFor('Travel eSIM')
   const company = Object.keys(stockNames).find((name) => has(text, name))
   return company ? productFor(stockNames[company]) : undefined

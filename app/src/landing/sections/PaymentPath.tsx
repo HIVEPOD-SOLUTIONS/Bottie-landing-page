@@ -23,7 +23,7 @@ const RECORD = 4
 const sources = [
   { label: 'Tap', said: askFor(productFor('Airbnb')), product: productFor('Airbnb') },
   { label: 'Chat', said: askFor(productFor('Netflix')), product: productFor('Netflix') },
-  { label: 'Voice', said: 'Top up my phone with $10', product: { ...productFor('MTN'), brand: 'Mobile top-up', title: 'Mobile top-up' } },
+  { label: 'Voice', said: 'Top up my phone with $10', product: productFor('MTN') },
 ]
 
 /** What the app's chat shows at each point of the trip. */
@@ -190,10 +190,13 @@ export function PaymentPath() {
 
             <ol className="mt-8 grid gap-2 lg:mt-0 lg:block">
               <Stop title="USDC moves" note="Sent with Arc AppKit" on={sent} className="lg:top-0">
-                <img src="/partners/arc.svg" alt="" />
+                <img src="/partners/arc-mark.svg" alt="" />
               </Stop>
-              <Stop title="Payment settles" note="Through Circle Gateway x402" on={settled} className="lg:top-[240px]">
-                <img src="/partners/circle.svg" alt="" />
+              <Stop title="Payment settles" note="Through Circle and Tether" on={settled} className="lg:top-[240px]">
+                <span className="flex -space-x-2.5">
+                  <img src="/app-logos/usdc.png" alt="" className="size-7 max-w-none rounded-full" />
+                  <img src="/app-logos/usdt.png" alt="" className="size-7 max-w-none rounded-full ring-2 ring-white" />
+                </span>
               </Stop>
               <Stop title="Saved to history" note={recorded ? `${payment.product.title}, ${payment.product.price.toFixed(2)} USDC` : 'Every payment is recorded'} on={recorded} className="lg:top-[480px]">
                 <img src={brandLogo} alt="" className="rounded-[8px]" />

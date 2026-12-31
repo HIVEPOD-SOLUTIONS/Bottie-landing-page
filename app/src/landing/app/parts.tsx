@@ -44,15 +44,34 @@ export function Btn({ tone = 'blue', hint, className = '', children, ...rest }: 
   )
 }
 
-const images: Record<string, string> = {
-  Netflix: 'netflix',
-  Airbnb: 'airbnb',
-  Amazon: 'amazon',
-  'Google Play': 'googleplay',
-  'Hotels.com': 'hotels',
-  TSLA: 'tesla',
-  AMZN: 'amazon',
-  SPACEX: 'spacex',
+const files = '/app-logos/'
+
+/** Real brand artwork. `fill` images are already tiles; the rest are marks that need some room. */
+const images: Record<string, { src: string; fill?: boolean }> = {
+  Netflix: { src: `${files}netflix.png`, fill: true },
+  Airbnb: { src: `${files}airbnb.png`, fill: true },
+  Amazon: { src: `${files}amazon.png` },
+  'Google Play': { src: `${files}googleplay.png` },
+  'Hotels.com': { src: `${files}hotels.png`, fill: true },
+  Uber: { src: `${files}uber.png`, fill: true },
+  Steam: { src: `${files}steam.png` },
+  PlayStation: { src: `${files}playstation.png` },
+  Walmart: { src: `${files}walmart.png` },
+  MTN: { src: `${files}mtn.png` },
+  Airtel: { src: `${files}airtel.svg` },
+  Vodacom: { src: `${files}vodacom.svg` },
+  Safaricom: { src: `${files}safaricom.png` },
+  // Travel eSIMs are sold through Bitrefill.
+  'Travel eSIM': { src: '/partners/bitrefill.svg' },
+  Bitrefill: { src: '/partners/bitrefill.svg' },
+  Cryptorefills: { src: `${files}cryptorefills.png`, fill: true },
+  TSLA: { src: `${files}tesla.png` },
+  AMZN: { src: `${files}amazon.png` },
+  MSFT: { src: `${files}msft.png`, fill: true },
+  SPY: { src: `${files}spy.png`, fill: true },
+  QQQ: { src: `${files}qqq.png`, fill: true },
+  VOO: { src: `${files}voo.png`, fill: true },
+  SPACEX: { src: `${files}spacex.png`, fill: true },
 }
 
 /** Brand logo in a rounded tile: the app's own image, a brand mark, or an initial. */
@@ -62,20 +81,10 @@ export function Logo({ name, size = 40 }: { name: string; size?: number }) {
   return (
     <span aria-hidden style={{ width: size, height: size }} className="grid shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white text-ink">
       {image ? (
-        <img src={`/app-logos/${image}.png`} alt="" className={['amazon', 'googleplay', 'tesla'].includes(image) ? 'size-[74%] object-contain' : 'size-full object-cover'} />
+        <img src={image.src} alt="" className={image.fill ? 'size-full object-cover' : 'size-[78%] object-contain'} />
       ) : mark ? (
         <svg viewBox="0 0 24 24" fill={mark.color} className="size-[64%]">
           <path d={mark.path} />
-        </svg>
-      ) : name === 'Mobile top-up' ? (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-[58%]">
-          <rect x="5" y="2" width="10" height="16" rx="2.4" />
-          <path d="M8.5 15.2h3" strokeLinecap="round" />
-        </svg>
-      ) : name === 'Travel eSIM' ? (
-        <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.7" className="size-[58%]">
-          <path d="M5 2.5h7L16 6.5v11H5z" strokeLinejoin="round" />
-          <rect x="7.5" y="9" width="6" height="5.5" rx="1" />
         </svg>
       ) : (
         <span className="font-semibold" style={{ fontSize: size * 0.42 }}>

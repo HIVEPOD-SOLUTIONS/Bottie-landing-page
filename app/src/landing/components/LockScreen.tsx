@@ -6,7 +6,7 @@ import { PhoneFrame } from './PhoneFrame'
 
 const notes = [
   ['Daily Spark', 'Your orb is ready to collect.'],
-  ['Mobile top-up', 'Ready for your approval.'],
+  ['MTN top-up', 'Ready for your approval.'],
   ['QQQ purchase', 'Bought. Your portfolio is updated.'],
   ['Netflix gift card', 'Paid. It is in your History.'],
 ]
