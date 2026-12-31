@@ -39,7 +39,7 @@ export const startState: AppState = {
   purchases: [
     { brand: 'Netflix', title: 'Netflix gift card', amount: 15, when: 'Yesterday' },
     { brand: 'Airbnb', title: 'Airbnb gift card', amount: 50, when: '2 days ago' },
-    { brand: 'Mobile top-up', title: 'Mobile top-up', amount: 10, when: '3 days ago' },
+    { brand: 'MTN', title: 'MTN top-up', amount: 10, when: '3 days ago' },
     { brand: 'Google Play', title: 'Google Play gift card', amount: 25, when: 'Last week' },
   ],
   positions: [

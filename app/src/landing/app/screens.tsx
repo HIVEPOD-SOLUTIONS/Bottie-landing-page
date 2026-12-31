@@ -129,9 +129,7 @@ function Bills() {
           ['Cryptorefills', 'USDC · No gas', 'Gift cards, mobile top-ups & eSIMs — 10,000+ brands in 180 countries'],
         ].map(([name, badge, note]) => (
           <button key={name} data-item type="button" onClick={() => act.patch({ sheet: 'catalog' })} className={`${card} flex w-full items-center gap-3 p-3.5`}>
-            <span aria-hidden className="grid size-11 shrink-0 place-items-center rounded-[12px] bg-white p-2 text-[18px] font-bold text-ink">
-              {name === 'Bitrefill' ? <img src="/partners/bitrefill.svg" alt="" /> : 'C'}
-            </span>
+            <Logo name={name} size={44} />
             <span className="flex-1">
               <span className="flex flex-wrap items-center gap-1.5 text-[15px] font-semibold">
                 {name}

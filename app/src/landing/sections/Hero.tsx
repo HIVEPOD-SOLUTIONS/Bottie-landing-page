@@ -25,14 +25,14 @@ const title = 'Say what you need. Tap to pay.'
 const bills = [
   ['Netflix', 'Gift card'],
   ['Airbnb', 'Gift card'],
-  ['Mobile top-up', 'Airtime and data'],
+  ['MTN', 'Mobile top-up'],
   ['Travel eSIM', 'Data plan'],
 ]
 
 const history = [
   ['Netflix gift card', 'Approved in chat'],
   ['QQQ', 'Added to your portfolio'],
-  ['Mobile top-up', 'Asked for by voice'],
+  ['MTN top-up', 'Asked for by voice'],
 ]
 
 const facts = [

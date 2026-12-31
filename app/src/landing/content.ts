@@ -26,11 +26,12 @@ export type StackItem = { name: string; logo: string; copy: string; wide?: boole
 
 export const partners: Partner[] = [
   { name: 'Privy', tag: 'Auth', logo: '/partners/privy.png', mark: true, copy: 'Email and passkey sign in with embedded EVM and Solana wallets.' },
-  { name: 'Arc', tag: 'Payments', logo: '/partners/arc.svg', copy: 'Arc AppKit powers the USDC wallet, cross chain bridging, and x402 nanopayments.' },
-  { name: 'Circle', tag: 'Payments', logo: '/partners/circle.svg', copy: 'USDC and Circle Gateway settle every payment.' },
+  { name: 'Arc', tag: 'Payments', logo: '/partners/arc.svg', copy: 'Arc AppKit powers the USDC wallet and cross chain bridging.' },
+  { name: 'Circle', tag: 'Payments', logo: '/partners/circle.svg', copy: 'USDC and Circle settle every payment.' },
+  { name: 'Tether', tag: 'Payments', logo: '/partners/tether.svg', mark: true, copy: 'USDT and Tether settle every payment.' },
   { name: 'Bitrefill', tag: 'Gift cards and bills', logo: '/partners/bitrefill.svg', mark: true, copy: 'Gift cards, eSIMs, and mobile top ups paid in USDC.' },
   // { name: 'Credible Finance', tag: 'Banking', logo: '/partners/credible-finance.svg', copy: 'On ramp, off ramp, collections, and remittance.' },
-  { name: 'XRPL', tag: 'XRP Ledger', logo: '/partners/xrpl.svg', copy: 'XRP wallets and swaps on the XRP Ledger.' },
+  { name: 'XRPL', tag: 'XRP Ledger', logo: '/partners/xrpl.svg', mark: true, copy: 'XRP wallets and swaps on the XRP Ledger.' },
   { name: 'xStocks', tag: 'Real world assets', logo: '/partners/xstocks.svg', mark: true, copy: 'Tokenized stocks on Solana.' },
   { name: 'NEAR Intents', tag: 'XRP Ledger', logo: '/partners/near-intents.png', mark: true, copy: 'Cross chain swap routing for XRP.' },
 ]
@@ -48,60 +49,31 @@ export const partnerGroups: { title: string; items: StackItem[] }[] = [
     title: 'Blockchain infrastructure',
     items: [
       { name: 'Alchemy', logo: '/partners/alchemy.svg', copy: 'RPC nodes for Base and Solana.' },
-      { name: 'Helius', logo: '/partners/helius.png', copy: 'Solana mainnet RPC for Flash Trade.' },
-      { name: 'QuickNode', logo: '/partners/quicknode.png', copy: 'Solana mainnet RPC for Flash Trade.' },
-      { name: 'MagicBlock', logo: '/partners/magicblock.svg', wide: true, dark: true, copy: 'Solana ephemeral rollup for Flash Trade perpetuals.' },
+      { name: 'Helius', logo: '/partners/helius.png', copy: 'Solana mainnet RPC.' },
+      { name: 'QuickNode', logo: '/partners/quicknode.png', copy: 'Solana mainnet RPC.' },
+      { name: 'MagicBlock', logo: '/partners/magicblock.svg', wide: true, dark: true, copy: 'Solana ephemeral rollup.' },
     ],
   },
   {
-    title: 'Payments',
+    title: 'Payments and trading',
     items: [
-      { name: 'x402 Protocol', logo: '/partners/x402.svg', wide: true, copy: 'HTTP 402 micropayment standard on EVM.' },
       { name: 'Solana Pay', logo: '/partners/solana-pay.svg', copy: 'Solana Pay Kit and MPP for Solana micropayments.' },
       { name: 'SpherePay', logo: '/partners/spherepay.svg', wide: true, copy: 'Payment infrastructure API.' },
-      { name: 'Fuze Finance', logo: '/partners/fuze.svg', wide: true, dark: true, copy: 'Crypto and fiat global finance.' },
-    ],
-  },
-  {
-    title: 'DeFi and trading',
-    items: [
-      { name: 'Flash Trade', logo: '/partners/flash-trade.webp', wide: true, dark: true, copy: 'Solana perpetuals trading.' },
-      { name: 'Velvet Capital', logo: '/partners/velvet.svg', copy: 'DeFi index vaults on Base.' },
-      { name: 'dYdX v4', logo: '/partners/dydx.png', copy: 'Perpetuals DEX, read only indexer.' },
       { name: '0x Protocol', logo: '/partners/0x.png', copy: 'DEX aggregator for EVM swap quotes.' },
       { name: 'Doma Protocol', logo: '/partners/doma.svg', copy: 'DeFi REST and GraphQL.' },
-      { name: 'Yo Protocol', logo: '/partners/yo.png', copy: 'Yield vaults on Solana.' },
+      { name: 'Bluvfi XRPL Service', logo: '/partners/xrpl.svg', copy: 'Internal microservice for XRP wallets and swaps.' },
     ],
   },
   {
-    title: 'Real world assets, XRP, and banking',
+    title: 'Data and app platform',
     items: [
-      { name: 'GRAIL by Oro', logo: '/partners/oro.png', copy: 'Gold trading on Solana.' },
-      { name: 'Bluvfi XRPL Service', logo: brandLogo, copy: 'Internal microservice for XRP wallets and swaps.' },
-      { name: 'Ripple Payments ODL', logo: '/partners/ripple.png', copy: 'Cross border payments via RippleNet, in development.' },
-    ],
-  },
-  {
-    title: 'Compute, entertainment, and data',
-    items: [
-      { name: 'Nosana', logo: '/partners/nosana.svg', copy: 'Decentralized GPU cloud on Solana.' },
-      { name: 'Roaster', logo: '/partners/roaster.svg', copy: 'AI rap battle platform with Solana wagering.' },
       { name: 'CoinMarketCap', logo: '/partners/coinmarketcap.png', copy: 'Live crypto price ticker.' },
       { name: 'Google AdMob', logo: '/partners/admob.png', copy: 'Interstitial and rewarded ads on Android.' },
       { name: 'Neon', logo: '/partners/neon.png', copy: 'Serverless PostgreSQL via Drizzle ORM.' },
-    ],
-  },
-  {
-    title: 'Developer platform',
-    items: [
       { name: 'Capacitor', logo: '/partners/capacitor.png', copy: 'Native Android wrapper.' },
       { name: 'Serwist', logo: '/partners/serwist.png', wide: true, dark: true, copy: 'PWA service worker.' },
-      { name: 'Model Context Protocol', logo: '/partners/mcp.svg', copy: "Connects to Bitrefill's MCP endpoint." },
-      { name: 'Wagmi', logo: '/partners/wagmi.svg', wide: true, copy: 'EVM wallet connection.' },
       { name: 'viem', logo: '/partners/viem.svg', wide: true, copy: 'EVM transaction building.' },
       { name: 'AWS Amplify', logo: '/partners/amplify.png', copy: 'CI/CD and web hosting.' },
-      { name: 'Vercel', logo: '/partners/vercel.svg', wide: true, copy: 'Deployment and weekly cron jobs.' },
-      { name: 'Upstash', logo: '/partners/upstash.png', copy: 'Redis anti replay store for Solana MPP payments.' },
     ],
   },
 ]
