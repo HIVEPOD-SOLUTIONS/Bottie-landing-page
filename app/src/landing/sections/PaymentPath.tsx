@@ -189,8 +189,12 @@ export function PaymentPath() {
             </div>
 
             <ol className="mt-8 grid gap-2 lg:mt-0 lg:block">
-              <Stop title="USDC moves" note="Sent with Arc AppKit" on={sent} className="lg:top-0">
-                <img src="/partners/arc-mark.svg" alt="" />
+              <Stop title="Stablecoins move" note="With Arc AppKit, NEAR Intents and LI.FI" on={sent} className="lg:top-0">
+                <span className="flex flex-wrap justify-center gap-1">
+                  <img src="/partners/arc-mark.svg" alt="" className="size-4 max-w-none" />
+                  <img src="/partners/near-intents.png" alt="" className="size-4 max-w-none rounded-[4px]" />
+                  <img src="/partners/lifi.png" alt="" className="size-4 max-w-none rounded-[4px]" />
+                </span>
               </Stop>
               <Stop title="Payment settles" note="Through Circle and Tether" on={settled} className="lg:top-[240px]">
                 <span className="flex -space-x-2.5">

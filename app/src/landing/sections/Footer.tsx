@@ -22,6 +22,8 @@ const columns = [
     title: 'Talk to us',
     links: [
       ['X / Twitter', 'https://x.com/bluvfi'],
+      ['Instagram', 'https://www.instagram.com/bluvfi'],
+      ['TikTok', 'https://www.tiktok.com/music/original-sound-7725439205651811073'],
       ['Telegram', 'https://t.me/+KXpDSUAnfg44MTg0'],
       ['hivepod@bluvfi.xyz', 'mailto:hivepod@bluvfi.xyz'],
     ],
