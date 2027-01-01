@@ -68,10 +68,10 @@ export function Stack() {
             <li
               key={group.title}
               data-folder
-              className={`flex w-[84vw] max-w-[360px] shrink-0 snap-center flex-col rounded-[32px] p-6 sm:p-8 lg:h-[min(500px,calc(100svh-260px))] lg:max-w-none ${group.items.length > 6 ? 'lg:w-[820px]' : 'lg:w-[620px]'} ${tones[i % tones.length]}`}
+              className={`flex w-[84vw] max-w-[360px] shrink-0 snap-center flex-col rounded-[32px] p-6 sm:p-8 lg:h-[min(500px,calc(100svh-260px))] lg:max-w-none ${group.items.length > 6 ? 'lg:w-[820px]' : group.items.length < 3 ? 'lg:w-[440px]' : 'lg:w-[620px]'} ${tones[i % tones.length]}`}
             >
               <h3 className="text-[26px] font-medium leading-tight tracking-[-0.035em] lg:text-[32px]">{group.title}</h3>
-              <ul className={`mt-8 grid grid-cols-2 gap-x-4 gap-y-7 lg:my-auto lg:gap-x-6 ${group.items.length > 6 ? 'lg:grid-cols-4' : 'lg:grid-cols-3'}`}>
+              <ul className={`mt-8 grid grid-cols-2 gap-x-4 gap-y-7 lg:my-auto lg:gap-x-6 ${group.items.length > 6 ? 'lg:grid-cols-4' : group.items.length < 3 ? 'lg:grid-cols-2' : 'lg:grid-cols-3'}`}>
                 {group.items.map((item) => (
                   <li key={item.name} data-app>
                     <span
